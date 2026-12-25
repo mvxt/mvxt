@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 
-import BackToRecipesButton from '@/components/BackToRecipesButton';
+import { BackToRecipesTextLink } from '@/components/BackToRecipesButton';
 import RecipeDetail from '@/components/RecipeDetail';
 import { getRecipe, recipes } from '@/lib/recipes';
 
@@ -22,11 +22,11 @@ export default async function RecipePage({
 
   return (
     <>
-      <BackToRecipesButton />
+      <BackToRecipesTextLink />
       <h2 className="text-base/7 font-sans font-medium text-xl">{recipe.title}</h2>
       {recipe.subtitle ? <p>{recipe.subtitle}</p> : null}
       <RecipeDetail recipe={recipe} />
-      <BackToRecipesButton />
+      <BackToRecipesTextLink />
     </>
   );
 }

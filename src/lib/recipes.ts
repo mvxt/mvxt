@@ -1,11 +1,17 @@
 export type RecipeStep = {
   text: string;
+  bold?: string;
   note?: string;
+};
+
+export type RecipeIngredient = string | {
+  text: string;
+  footnotes?: number[];
 };
 
 export type RecipeIngredientGroup = {
   heading: string;
-  items: string[];
+  items: RecipeIngredient[];
 };
 
 export type Recipe = {
@@ -20,6 +26,7 @@ export type Recipe = {
   ingredientGroups: RecipeIngredientGroup[];
   steps: RecipeStep[];
   servingSteps: RecipeStep[];
+  footnotes?: string[];
 };
 
 /** One recipe for now. Add later entries to this list. */
@@ -43,7 +50,7 @@ export const recipes: Recipe[] = [
       {
         heading: 'For the birria',
         items: [
-          '2 lbs beef chuck, cut into 2-inch cubes',
+          { text: '2 lbs beef chuck, cut into 2-inch cubes', footnotes: [1, 2] },
           'Salt to taste',
           '~1 tbsp olive oil (or as much as needed)',
           '1/2 white onion, not chopped',
@@ -57,7 +64,7 @@ export const recipes: Recipe[] = [
           '4 whole cloves',
           '1 tsp Mexican oregano',
           '1 tsp ground cumin',
-          '1 4-inch stick of Ceylon cinnamon',
+          { text: '1 4-inch stick of Ceylon cinnamon', footnotes: [3] },
           '3 bay leaves',
         ],
       },
@@ -96,22 +103,22 @@ export const recipes: Recipe[] = [
     steps: [
       {
         text: 'Heat a dutch oven or large pot to medium-high. Add a bit of oil, salt the chuck, and immediately sear on all sides.',
-        note: "Don't wait long after salting — salt draws out moisture and interferes with browning.",
       },
       {
-        text: "Preheat the broiler to 500°F. While the chuck sears, put half a white onion, the Roma tomato halves, and the knob of ginger on a baking sheet. Drizzle with olive oil and salt, then broil until charred/browned, about 5-10 minutes.",
+        text: 'Preheat the broiler to 500°F. Put half a white onion, the Roma tomato halves, and the knob of ginger on a baking sheet. Drizzle with olive oil and salt, then broil until charred/browned, about 5-10 minutes.',
       },
       {
-        text: "De-stem and de-seed the chiles. Toast them in a skillet over medium heat until fragrant, only 1-2 minutes — don't burn them, or they get bitter. Put them in the Instant Pot first, then add the charred onion half, ginger, and Roma tomatoes when those are done.",
+        text: "Toast the chiles in a skillet over medium heat until fragrant, only 1-2 minutes — don't burn them, or they get bitter. Add chiles to Instant Pot along with charred onion half, ginger, and Roma tomatoes.",
       },
       {
-        text: 'When the chuck is seared, put it in the Instant Pot. Take the Dutch oven off the heat and leave the brown fond.',
+        text: 'When the chuck is seared, put it in the Instant Pot, and remove the Dutch oven from heat.',
       },
       {
         text: 'Add the beef stock, garlic cloves, whole cloves, Mexican oregano, cumin, and cinnamon stick to the Instant Pot. Stir so everything is submerged, then Pressure Cook for 50 minutes.',
       },
       {
-        text: '[Take a break]. The Instant Pot takes ~10 minutes to reach pressure before the 50-minute cook starts. When the Instant Pot has about 20 minutes of cook time left, reheat the Dutch oven to medium heat.',
+        bold: '[Take a break]',
+        text: '. The Instant Pot takes ~10 minutes to reach pressure before the 50-minute cook starts. When the Instant Pot has about 20 minutes of cook time left, reheat the Dutch oven to medium heat.',
       },
       {
         text: 'Melt the butter in the Dutch oven, add the sliced onions, and stir to deglaze the fond and coat them. Once translucent, lower the heat to medium-low.',
@@ -127,19 +134,16 @@ export const recipes: Recipe[] = [
         text: 'Blend the remaining stock, vegetables, peppers, and spices with a blender or immersion blender.',
       },
       {
-        text: 'When the onions are caramelized, add the minced garlic and thyme. Stir about 1 minute until fragrant.',
+        text: 'When the onions are caramelized, add the minced garlic and thyme to the onions and cook about 1 minute until fragrant.',
       },
       {
         text: 'Add the tequila and sherry and deglaze the pot. The alcohol boils off in 1-2 minutes.',
       },
       {
-        text: 'Add the blended birria and chuck cubes to the onions and bring to a simmer.',
+        text: 'Add the blended birria and chuck cubes to the onions and bring to a simmer. Birria is thick, so add water to loosen the broth for onion soup. I used two cups; you may want more.',
       },
       {
-        text: 'Birria is thick, so add water to loosen the broth for onion soup. I used two cups; you may want more.',
-      },
-      {
-        text: 'At the right consistency, add vinegar, then salt and pepper to taste.',
+        text: 'Add vinegar, salt, and pepper to taste.',
       },
     ],
     servingSteps: [
@@ -158,6 +162,11 @@ export const recipes: Recipe[] = [
       {
         text: 'Sprinkle chopped white onion and cilantro on top. Serve with a lime wedge.',
       },
+    ],
+    footnotes: [
+      'You can use lamb instead of beef.',
+      'I suggest using a leaner cut of beef like chuck. I tried this recipe once with very marbled shortrib and spent over 10 minutes skimming fat off the top. Bit too rich in my opinion with fatty meat.',
+      'Ceylon cinnamon is softer than regular cinnamon. If you use a stick of regular, thick cinnamon, make sure you remove it before blending.',
     ],
   },
 ];

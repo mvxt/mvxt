@@ -122,10 +122,44 @@ a.clickable-card {
   color: #374151;
 }
 
-.article a.recipe-back-button,
-.article a.recipe-back-button:hover {
-  color: #ffffff;
-  text-decoration: none;
+.recipe-footnotes {
+  margin-top: 1.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.article .recipe-footnotes h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.recipe-footnotes,
+.recipe-footnotes li {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #6b7280;
+}
+
+.recipe-footnotes li + li {
+  margin-top: 0.25rem;
+}
+
+.article p.recipe-back:first-child {
+  margin-bottom: 1.5rem;
+}
+
+.article .recipe-detail + p.recipe-back {
+  margin-top: 2.5rem;
+}
+
+.article a.recipe-back-link {
+  color: #6b7280;
+}
+
+.article a.recipe-back-link:hover {
+  color: #64171A;
 }
 
 .external-link-icon {

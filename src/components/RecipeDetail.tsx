@@ -1,5 +1,24 @@
 import InstagramReelEmbed from '@/components/InstagramReelEmbed';
-import type { Recipe, RecipeStep } from '@/lib/recipes';
+import type { Recipe, RecipeIngredient, RecipeStep } from '@/lib/recipes';
+
+function ingredientText(ingredient: RecipeIngredient): string {
+  return typeof ingredient === 'string' ? ingredient : ingredient.text;
+}
+
+function IngredientItem({ ingredient }: { ingredient: RecipeIngredient }) {
+  if (typeof ingredient === 'string') {
+    return <li>{ingredient}</li>;
+  }
+
+  return (
+    <li>
+      {ingredient.text}
+      {ingredient.footnotes?.length ? (
+        <sup>{ingredient.footnotes.join(', ')}</sup>
+      ) : null}
+    </li>
+  );
+}
 
 type RecipeDetailProps = {
   recipe: Recipe;
@@ -10,6 +29,7 @@ function StepList({ steps, label }: { steps: RecipeStep[]; label: string }) {
     <ol className="list-decimal pl-8" aria-label={label}>
       {steps.map((step, index) => (
         <li key={`${index}-${step.text}`}>
+          {step.bold ? <b>{step.bold}</b> : null}
           {step.text}
           {step.note ? (
             <ul className="recipe-notes list-disc">
@@ -48,7 +68,7 @@ export default function RecipeDetail({ recipe }: RecipeDetailProps) {
             <h4>{group.heading}</h4>
             <ul className="list-disc pl-8">
               {group.items.map((ingredient) => (
-                <li key={ingredient}>{ingredient}</li>
+                <IngredientItem key={ingredientText(ingredient)} ingredient={ingredient} />
               ))}
             </ul>
           </div>
@@ -64,6 +84,17 @@ export default function RecipeDetail({ recipe }: RecipeDetailProps) {
         <h3>To serve</h3>
         <StepList steps={recipe.servingSteps} label="To serve" />
       </section>
+
+      {recipe.footnotes?.length ? (
+        <section className="recipe-footnotes">
+          <h3>Footnotes</h3>
+          <ol className="list-decimal pl-8" aria-label="Footnotes">
+            {recipe.footnotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
     </div>
   );
 }
