@@ -122,6 +122,12 @@ a.clickable-card {
   color: #374151;
 }
 
+.article a.recipe-back-button,
+.article a.recipe-back-button:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .external-link-icon {
   display: inline-block;
   width: 0.7em;
