@@ -14,6 +14,8 @@ import { faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
 import { faTwitter } from '@fortawesome/free-brands-svg-icons';
 import { faInstagram } from '@fortawesome/free-brands-svg-icons';
 
+import AppLink from '@/components/AppLink';
+
 function classNames(...classes: String) {
   return classes.filter(Boolean).join(' ')
 }
@@ -87,7 +89,7 @@ export default function Template({
                     <div className="flex space-x-2">
                       {navigation.map((page) => {
                         return (
-                        <a
+                        <AppLink
                           key={page.name}
                           href={page.href}
                           className={classNames(
@@ -98,7 +100,7 @@ export default function Template({
                           aria-current={pathname === page.href ? 'page' : undefined}
                         >
                           {page.name}
-                        </a>
+                        </AppLink>
                       )})}
                     </div>
                   </div>
@@ -111,12 +113,12 @@ export default function Template({
                 {navigation.map((page) => (
                   <Disclosure.Button
                     key={page.name}
-                    as="a"
+                    as={AppLink}
                     href={page.href}
                     className={classNames(
                       pathname === page.href ? 'text-gray-800 bg-gray-200 hover:bg-primary hover:text-white no-underline'
                         : 'text-gray-600 hover:bg-primary hover:text-white no-underline',
-                          'block px-3 py-2 rounded-md text-base font-medium'
+                          'flex items-center px-3 py-2 rounded-md text-base font-medium'
                     )}
                     aria-current={pathname === page.href ? 'page' : undefined}
                   >
@@ -137,9 +139,9 @@ export default function Template({
         <p className="max-w-3xl px-8 py-4 mx-auto border-t border-gray-200">
           {Object.keys(profiles).map(function(key) {
             return (
-              <a key={key} className="footer-social hover:text-primary" href={profiles[key].url}>
+              <AppLink key={key} className="footer-social hover:text-primary" href={profiles[key].url}>
                 <FontAwesomeIcon icon={profiles[key].icon} size='lg' />
-              </a>
+              </AppLink>
             );
           })}
         </p>
@@ -147,7 +149,7 @@ export default function Template({
           Copyright &copy; {new Date().getFullYear()} Michael Vinh Xuan Thanh.
         </p>
         <p className="max-w-3xl px-8 mx-auto">
-          Site built with <a href="https://nextjs.org/">Next.js</a> and <a href="https://tailwindcss.com/">Tailwind CSS</a>. Deployed on <a href="https://www.digitalocean.com/">DigitalOcean</a>.
+          Site built with <AppLink href="https://nextjs.org/">Next.js</AppLink> and <AppLink href="https://tailwindcss.com/">Tailwind CSS</AppLink>. Deployed on <AppLink href="https://www.digitalocean.com/">DigitalOcean</AppLink>.
         </p>
       </footer>
     </div>

@@ -15,6 +15,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import printLinks from '@/lib/printLinks';
+import AppLink from '@/components/AppLink';
 
 const staticVoidAcademyLinks = {
   'youtube': {
@@ -74,7 +75,7 @@ export const projects = {
     content: (
       <>
         <p className="image"><picture><img src="/img/medium-long.jpg" alt="Medium Profile" /></picture></p>
-        <p>{"I used to write periodically on Medium about a variety of topics, and I've contributed to several different publications like "}<a href="https://medium.com/better-programming">Better Programming</a>, <a href="https://medium.com/swlh">The Startup</a>, <a href="https://medium.com/mind-cafe">Mind Cafe</a>, and <a href="https://psiloveyou.xyz/">P.S. I Love You</a>{", among others. I've also been featured at one point as a Top Writer in Technology, Productivity, and Self Improvement."}</p>
+        <p>{"I used to write periodically on Medium about a variety of topics, and I've contributed to several different publications like "}<AppLink href="https://medium.com/better-programming">Better Programming</AppLink>, <AppLink href="https://medium.com/swlh">The Startup</AppLink>, <AppLink href="https://medium.com/mind-cafe">Mind Cafe</AppLink>, and <AppLink href="https://psiloveyou.xyz/">P.S. I Love You</AppLink>{", among others. I've also been featured at one point as a Top Writer in Technology, Productivity, and Self Improvement."}</p>
         <p>{"I haven't contributed consistently for the past couple of years but may return to writing at some point."}</p>
       </>
     ),
@@ -116,7 +117,7 @@ export const projects = {
           />
         </p>
         <p>For side projects, I do a lot of work with Adobe Photoshop, Adobe Illustrator, and Adobe Premiere. For a while, I created miscellaneous icons to improve my skill with Illustrator for vector graphics.</p>
-        <p>Most of my portfolio is on a website called <a href="https://thenounproject.com/creator/mvxt/">The Noun Project</a>, and my icons are mostly focused on games as a theme.</p>
+        <p>Most of my portfolio is on a website called <AppLink href="https://thenounproject.com/creator/mvxt/">The Noun Project</AppLink>, and my icons are mostly focused on games as a theme.</p>
       </>
     ),
     visit: 'https://thenounproject.com/mvxt/'

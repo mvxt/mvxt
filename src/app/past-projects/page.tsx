@@ -1,7 +1,6 @@
 'use client'
 
 import { Fragment, useState } from 'react';
-import Link from 'next/link';
 import {
   Button,
   CloseButton,
@@ -14,6 +13,7 @@ import {
 } from '@headlessui/react';
 
 import { projects } from '@/lib/data';
+import AppLink from '@/components/AppLink';
 
 interface IsOpenObject {
   [key: string]: boolean,
@@ -86,13 +86,12 @@ export default function PastProjects() {
                     </div>
                     <div className="mt-4">
                       {(projects[key].visit != null) && (
-                      <Link href={projects[key].visit}>
-                        <Button
-                          className="mr-2 gap-2 rounded-lg bg-primary py-1.5 px-3 text-sm/6 font-semibold text-white shadow-inner shadow-white/10 focus:outline-none data-[hover]:bg-red-800 data-[open]:bg-gray-700 data-[focus]:outline-1 data-[focus]:outline-white"
-                        >
-                          Visit project
-                        </Button>
-                      </Link>
+                      <AppLink
+                        href={projects[key].visit}
+                        className="mr-2 inline-flex items-center gap-2 rounded-lg bg-primary py-1.5 px-3 text-sm/6 font-semibold text-white no-underline shadow-inner shadow-white/10 hover:bg-red-800 hover:text-white focus:outline-none"
+                      >
+                        Visit project
+                      </AppLink>
                       )} 
                       <CloseButton
                         className="gap-2 rounded-lg bg-gray-700 py-1.5 px-3 text-sm/6 font-semibold text-white shadow-inner shadow-white/10 focus:outline-none data-[hover]:bg-gray-600 data-[open]:bg-gray-700 data-[focus]:outline-1 data-[focus]:outline-white"
