@@ -13,6 +13,8 @@ import {
   faSpotify
 } from '@fortawesome/free-brands-svg-icons';
 
+import AppLink from '@/components/AppLink';
+
 export default function Downloads() {
   const [currentTab, setCurrentTab] = useState('all');
   const [isError, setIsError] = useState(false);
@@ -118,11 +120,10 @@ export default function Downloads() {
     }
 
     return (
-      <a
+      <AppLink
         className="block px-4 py-2 border-b border-gray-200 w-full rounded-t-lg cursor-pointer no-underline hover:bg-gray-100"
         href={item.link}
         key={item.name}
-        target="_blank"
       >
         <FontAwesomeIcon
           icon={icon}
@@ -133,7 +134,7 @@ export default function Downloads() {
         {item.isFree ? <span className="text-xs inline-block py-1 px-2.5 leading-none text-center whitespace-nowrap align-baseline font-bold bg-gray-200 text-gray-700 rounded space-left">Free</span> :
           <span className="text-xs inline-block py-1 px-2.5 leading-none text-center whitespace-nowrap align-baseline font-bold bg-primary text-white rounded space-left">Premium</span>
         }
-      </a>
+      </AppLink>
     );
   };
 

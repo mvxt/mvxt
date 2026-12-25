@@ -4,6 +4,7 @@ import { Fragment } from 'react';
 import type { Metadata } from 'next';
 
 import printLinks from '@/lib/printLinks';
+import AppLink from '@/components/AppLink';
 
 import {
   faBandcamp,
@@ -53,8 +54,8 @@ export default function Music() {
 
   return (
     <Fragment>
-      <p>Alongside symphonic and marching bands, I played in a separate amateur band with some friends in high school. I took charge of production and editing, and we had the opportunity to perform live at shows and venues like <a href="https://www.thorntonco.gov/festivals-events/Pages/thorntonfest.aspx">Thorntonfest</a>, <a href="https://www.broomfieldenterprise.com/2016/02/15/broomstock-music-event-ending-after-15-years/">Broomstock</a>, and <a href="https://www.theorientaltheater.com/">The Oriental Theater</a>.</p>
-      <p>My more experimental music is under a solo project <a href="https://soundcloud.com/vinnythen00b">VinnyTheN00b</a> while I make slightly more mainstream music with a friend under Heartbeat Retrospective.</p>
+      <p>Alongside symphonic and marching bands, I played in a separate amateur band with some friends in high school. I took charge of production and editing, and we had the opportunity to perform live at shows and venues like <AppLink href="https://www.thorntonco.gov/festivals-events/Pages/thorntonfest.aspx">Thorntonfest</AppLink>, <AppLink href="https://www.broomfieldenterprise.com/2016/02/15/broomstock-music-event-ending-after-15-years/">Broomstock</AppLink>, and <AppLink href="https://www.theorientaltheater.com/">The Oriental Theater</AppLink>.</p>
+      <p>My more experimental music is under a solo project <AppLink href="https://soundcloud.com/vinnythen00b">VinnyTheN00b</AppLink> while I make slightly more mainstream music with a friend under Heartbeat Retrospective.</p>
       <p className="text-gray-600 text-center">{printLinks(heartbeatLinks)}</p>
       <br />
       <iframe

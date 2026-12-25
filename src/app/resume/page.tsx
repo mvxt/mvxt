@@ -7,6 +7,8 @@ import {
   faLocationArrow
 } from '@fortawesome/free-solid-svg-icons';
 
+import AppLink from '@/components/AppLink';
+
 export default function Resume() {
   const jobs = [
     {
@@ -98,7 +100,7 @@ export default function Resume() {
       skills: 'Android, Java, MySQL, HTML/CSS/JavaScript',
       description: 'BIT Systems is a sensor development and signal processing company primarily working with the Intelligence Community & Department of Defense. I was assigned to the R&D Division where my primary tasks involved Android & web development.',
       location: 'Aurora, CO',
-      href: 'http://www.caci.com/bit-systems/'
+      href: 'https://www.caci.com/'
     },
     {
       title: 'ClickFox',
@@ -154,7 +156,7 @@ export default function Resume() {
               icon={faLink}
               className="spacer"
             />
-            <a target="_blank" href={job.href}>{job.title}</a>
+            <AppLink href={job.href}>{job.title}</AppLink>
           </span>
         </td>
       </tr>
@@ -164,7 +166,7 @@ export default function Resume() {
   return (
     <Fragment>
       <p>
-        Here is a summary of my professional (technical) experience. For more details and a complete history, visit <a href="https://www.linkedin.com/in/michaelthanh/">my LinkedIn</a> or reach out to me.
+        Here is a summary of my professional (technical) experience. For more details and a complete history, visit <AppLink href="https://www.linkedin.com/in/michaelthanh/">my LinkedIn</AppLink> or reach out to me.
       </p>
       <table className="table-auto">
         <tbody>
