@@ -30,6 +30,7 @@ export default function Template({
   const navigation = [
     { name: 'Home', href: '/' },
     { name: 'Music', href: '/music/' },
+    { name: 'Recipes', href: '/recipes/' },
     { name: 'Past Projects', href: '/past-projects/' },
     { name: 'Résumé', href: '/resume/' },
     { name: 'Resources', href: '/resources/' },
@@ -39,23 +40,28 @@ export default function Template({
   const profiles = {
     'medium': {
       icon: faMediumM,
-      url: 'https://medium.com/@michael-thanh'
+      url: 'https://medium.com/@michael-thanh',
+      label: 'Medium'
     },
     'linkedin': {
       icon: faLinkedinIn,
       url: 'https://www.linkedin.com/in/michaelthanh/',
+      label: 'LinkedIn'
     },
     'github': {
       icon: faGithub,
-      url: 'https://github.com/mvxt'
+      url: 'https://github.com/mvxt',
+      label: 'GitHub'
     },
     'instagram': {
       icon: faInstagram,
-      url: 'https://www.instagram.com/vinnythen00b/'
+      url: 'https://www.instagram.com/vinnythen00b/',
+      label: 'Instagram'
     },
     'x': {
       icon: faTwitter,
-      url: 'https://x.com/vinnythen00b'
+      url: 'https://x.com/vinnythen00b',
+      label: 'X'
     }
   };
 
@@ -139,8 +145,14 @@ export default function Template({
         <p className="max-w-3xl px-8 py-4 mx-auto border-t border-gray-200">
           {Object.keys(profiles).map(function(key) {
             return (
-              <AppLink key={key} className="footer-social hover:text-primary" href={profiles[key].url}>
-                <FontAwesomeIcon icon={profiles[key].icon} size='lg' />
+              <AppLink
+                key={key}
+                className="footer-social hover:text-primary"
+                href={profiles[key].url}
+                iconOnly
+                aria-label={`${profiles[key].label} (opens in a new tab)`}
+              >
+                <FontAwesomeIcon icon={profiles[key].icon} size='lg' aria-hidden="true" />
               </AppLink>
             );
           })}

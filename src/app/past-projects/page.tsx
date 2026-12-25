@@ -51,7 +51,7 @@ export default function PastProjects() {
       <Fragment key={key}>
         <Button
           onClick={() => open(key)}
-          className="w-1/3 p-2 hover:border hover:border-gray-200 hover:shadow-lg"
+          className="clickable-card w-1/3 p-2 hover:border hover:border-gray-200 hover:shadow-lg"
         >
           <picture>
             <img

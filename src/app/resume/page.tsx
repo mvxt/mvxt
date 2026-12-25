@@ -100,7 +100,7 @@ export default function Resume() {
       skills: 'Android, Java, MySQL, HTML/CSS/JavaScript',
       description: 'BIT Systems is a sensor development and signal processing company primarily working with the Intelligence Community & Department of Defense. I was assigned to the R&D Division where my primary tasks involved Android & web development.',
       location: 'Aurora, CO',
-      href: 'http://www.caci.com/bit-systems/'
+      href: 'https://www.caci.com/'
     },
     {
       title: 'ClickFox',

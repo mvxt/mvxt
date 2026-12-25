@@ -14,6 +14,7 @@ export default function Home() {
       <p>Currently a Senior Field Engineer at <AppLink href="https://cursor.com/">Cursor</AppLink>. I work in technical sales, make music, write, and develop stuff.</p>
       <ul className="list-disc pl-8">
         <li><b>I dabble in indie music, which you can find</b> on my <AppLink href="/music">music page</AppLink>.</li>
+        <li><b>I cook for fun</b>, so you can find my recipes <AppLink href="/recipes">here</AppLink>.</li>
         <li><b>All of my past projects</b> can be found <AppLink href="/projects">here</AppLink>.</li>
         <li><b>For my technical work history</b>, visit <AppLink href="/resume">my résumé</AppLink>.</li>
         <li><b>For random links and resources</b>, visit the <AppLink href="/resources">resources page</AppLink>.</li>
