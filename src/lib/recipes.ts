@@ -14,6 +14,43 @@ export type RecipeIngredientGroup = {
   items: RecipeIngredient[];
 };
 
+export const recipeProteins = [
+  'beef',
+  'lamb',
+  'chicken',
+  'pork',
+  'seafood',
+  'vegetarian',
+  'vegan',
+] as const;
+
+export const recipeCourses = [
+  'shareable',
+  'soup',
+  'entree',
+  'dessert',
+  'beverage',
+  'alcohol',
+] as const;
+
+export const recipeDiets = [
+  'dairy-free',
+  'gluten-free',
+  'nut-free',
+  'coconut-free',
+  'low-fodmap',
+] as const;
+
+export type RecipeProtein = (typeof recipeProteins)[number];
+export type RecipeCourse = (typeof recipeCourses)[number];
+export type RecipeDiet = (typeof recipeDiets)[number];
+
+export type RecipeFilters = {
+  protein: RecipeProtein[];
+  course: RecipeCourse[];
+  diet: RecipeDiet[];
+};
+
 export type Recipe = {
   slug: string;
   title: string;
@@ -27,6 +64,9 @@ export type Recipe = {
   steps: RecipeStep[];
   servingSteps: RecipeStep[];
   footnotes?: string[];
+  protein: RecipeProtein[];
+  course: RecipeCourse[];
+  diet: RecipeDiet[];
 };
 
 /** One recipe for now. Add later entries to this list. */
@@ -34,6 +74,9 @@ export const recipes: Recipe[] = [
   {
     slug: 'birria-french-onion-soup',
     title: 'Birria French Onion Soup',
+    protein: ['beef'],
+    course: ['soup'],
+    diet: ['nut-free', 'coconut-free'],
     thumb: '/img/birria-french-onion-soup.gif',
     instagramReelUrl: 'https://www.instagram.com/reel/DhXO2aYCzJ-/',
     yield: '6 servings',
@@ -208,6 +251,29 @@ function wordMatches(titleWord: string, queryWord: string): boolean {
 
   const allowedTypos = queryWord.length >= 5 ? 2 : 1;
   return levenshtein(titleWord, queryWord) <= allowedTypos;
+}
+
+/**
+ * Selected proteins or courses match any chosen tag.
+ * Selected diet tags must all be present.
+ * An empty group does not narrow the results.
+ */
+export function recipeMatchesFilters(recipe: Recipe, filters: RecipeFilters): boolean {
+  if (
+    filters.protein.length > 0 &&
+    !filters.protein.some((protein) => recipe.protein.includes(protein))
+  ) {
+    return false;
+  }
+
+  if (
+    filters.course.length > 0 &&
+    !filters.course.some((course) => recipe.course.includes(course))
+  ) {
+    return false;
+  }
+
+  return filters.diet.every((diet) => recipe.diet.includes(diet));
 }
 
 /** Empty queries match every title. Partial and lightly misspelled words still match. */
