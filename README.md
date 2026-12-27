@@ -3,7 +3,7 @@
 Hi there, I'm Michael. 👋
 My coworkers and audience call me Vinny.
 
-I'm a Lead Solutions Engineer by day, software engineer and musician by night.
+I'm a Senior Field Engineer by day, software engineer and musician by night.
 
 I've largely paused working on most of my side projects to focus on other things. I still [write occasionally](http://blog.mvxt.me/) though about coding, productivity, and career, among other topics.
 
