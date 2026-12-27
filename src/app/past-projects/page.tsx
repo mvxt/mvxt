@@ -109,9 +109,16 @@ export default function PastProjects() {
     );
   };
 
+  const projectKeys = Object.keys(projects);
+  const ongoingKeys = projectKeys.filter((key) => key === 'mm');
+  const pastKeys = projectKeys.filter((key) => key !== 'mm');
+
   return (
     <Fragment>
-      {Object.keys(projects).map(renderProject)}
+      <h3>Ongoing</h3>
+      {ongoingKeys.map(renderProject)}
+      <h3>Past</h3>
+      {pastKeys.map(renderProject)}
     </Fragment>
   )
 }
