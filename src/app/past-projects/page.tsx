@@ -115,9 +115,9 @@ export default function PastProjects() {
 
   return (
     <Fragment>
-      <h3>Ongoing</h3>
+      <h2 className="text-base/7 font-sans font-medium text-xl">Ongoing</h2>
       {ongoingKeys.map(renderProject)}
-      <h3>Past</h3>
+      <h2 className="text-base/7 font-sans font-medium text-xl">Past</h2>
       {pastKeys.map(renderProject)}
     </Fragment>
   )
